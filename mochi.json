@@ -1,0 +1,30 @@
+{
+  "name": "sevm",
+  "version": "0.1.0",
+  "kind": "project",
+  "runtime": "mochiberry",
+  "description": "SEVM - SQLite, Express.js, Vue.js on the MochiBerry engine",
+  "license": "MIT",
+  "private": true,
+  "entry": "./examples/sevm-app/src/server.js",
+  "lookup": [
+    "mochi_modules",
+    "node_modules"
+  ],
+  "nodePolyfills": false,
+  "engines": {
+    "mochiberry": ">= 5.4"
+  },
+  "native": {
+    "entry_point": "mbjs_init_module",
+    "engine_symbol_resolution": "native/mbjs_runtime.h (host image symbols)",
+    "forbidden": "plugin must not import mbjs.exe directly (Windows error 126)",
+    "throw_contract": "C functions that throw MUST return MBJS_EXCEPTION (not MBJS_UNDEFINED)",
+    "platform_bins": {
+      "windows": "_x86_64.dll",
+      "linux": "_x86_64.so / _aarch64.so",
+      "darwin": "_x86_64.dylib / _arm64.dylib"
+    }
+  },
+  "note": "Application repo, not a library: the runtime plugin set lives under mochi_modules/ and its manifest records the ABI contract."
+}
