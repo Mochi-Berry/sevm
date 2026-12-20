@@ -1,0 +1,30 @@
+{
+  "name": "myberry_test",
+  "version": "0.1.0",
+  "type": "native-dynalib-demo",
+  "description": "Dependency-free C shared library that exercises the dynalib marshal matrix (i32/i64/u64/f64/ptr returns; string, int, float and bigint arguments)",
+  "status": "verified",
+  "entry_point": null,
+  "runtime_exports": [
+    "myberry_add",
+    "myberry_char_at",
+    "myberry_count_upper",
+    "myberry_fib",
+    "myberry_fmul",
+    "myberry_fsum3",
+    "myberry_greet",
+    "myberry_mix64",
+    "myberry_strlen",
+    "myberry_sum_ints",
+    "myberry_version"
+  ],
+  "sources": [
+    "native/myberry_test.c"
+  ],
+  "headers": [],
+  "binaries": {
+    "x86_64-windows": "lib/myberry_test_x86_64.dll"
+  },
+  "js_binding": "node_modules/dynalib",
+  "example": "examples/dynalib_myberry_test.js"
+}
